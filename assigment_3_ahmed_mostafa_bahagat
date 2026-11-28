@@ -1,1 +1,113 @@
-print("bahagat")
+# Step 1: Given data
+customers = ["Ahmed", "Sara", "Omar", "Mona",
+             "Ali", "Nour", "Youssef", "Hana",
+             "Khaled", "Mariam", "Hassan", "Laila"]
+
+scores = [91, 45, 78, 66,
+          88, 30, 72, 95,
+          51, 60, 84, 39]
+
+# Step 2: Classify customers (store risk levels in a list)
+risk_levels = []
+
+for name, score in zip(customers, scores):
+    if score >= 85:
+        risk_levels.append("High")
+    elif score >= 60:
+        risk_levels.append("Medium")
+    else:
+        risk_levels.append("Low")
+
+# Step 3: Calculate statistics (counters + sum variable)
+high_count = 0
+medium_count = 0
+low_count = 0
+total = 0
+
+for score, level in zip(scores, risk_levels):
+    total += score
+    if level == "High":
+        high_count += 1
+    elif level == "Medium":
+        medium_count += 1
+    else:
+        low_count += 1
+
+average = total / len(scores)
+
+# Step 4: Best and worst customers (without min() / max())
+best_name = customers[0]
+best_score = scores[0]
+worst_name = customers[0]
+worst_score = scores[0]
+
+for name, score in zip(customers, scores):
+    if score < best_score:
+        best_score = score
+        best_name = name
+    if score > worst_score:
+        worst_score = score
+        worst_name = name
+
+# Step 5: Display the report
+print("========== CUSTOMER RISK REPORT ==========")
+print("Name      Score   Risk")
+print("-" * 40)
+for name, score, level in zip(customers, scores, risk_levels):
+    print(name, "   ", score, "   ", level)
+
+print("\n================ SUMMARY ================")
+print("High Risk:  ", high_count)
+print("Medium Risk:", medium_count)
+print("Low Risk:   ", low_count)
+print("Average Score:", round(average, 2))
+print()
+print("Best Customer: ", best_name, "(" + str(best_score) + ")")
+print("Worst Customer:", worst_name, "(" + str(worst_score) + ")")
+
+# Step 6: Interactive menu (runs until the user chooses 0)
+while True:
+    print("\n========== MENU ==========")
+    print("1. Show All Customers")
+    print("2. Search for a Customer")
+    print("0. Exit")
+    print("==========================")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+        print("\n========== CUSTOMER RISK REPORT ==========")
+        print("Name      Score   Risk")
+        print("-" * 40)
+        for name, score, level in zip(customers, scores, risk_levels):
+            print(name, "   ", score, "   ", level)
+
+        print("\n================ SUMMARY ================")
+        print("High Risk:  ", high_count)
+        print("Medium Risk:", medium_count)
+        print("Low Risk:   ", low_count)
+        print("Average Score:", round(average, 2))
+        print()
+        print("Best Customer: ", best_name, "(" + str(best_score) + ")")
+        print("Worst Customer:", worst_name, "(" + str(worst_score) + ")")
+
+    elif choice == "2":
+        search_name = input("Enter customer name: ")
+        found = False
+
+        for name, score, level in zip(customers, scores, risk_levels):
+            if name.lower() == search_name.lower():
+                print("Name:", name)
+                print("Score:", score)
+                print("Risk:", level)
+                found = True
+
+        if not found:
+            print("Customer not found!")
+
+    elif choice == "0":
+        print("Goodbye!")
+        break
+
+    else:
+        print("Invalid choice, please try again.")
