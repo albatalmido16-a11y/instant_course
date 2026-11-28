@@ -51,19 +51,20 @@ for name, score in zip(customers, scores):
 
 # Step 5: Display the report
 print("========== CUSTOMER RISK REPORT ==========")
-print("Name      Score   Risk")
+print(f"{'Name':<10}{'Score':<8}{'Risk'}")
 print("-" * 40)
+
 for name, score, level in zip(customers, scores, risk_levels):
-    print(name, "   ", score, "   ", level)
+    print(f"{name:<10}{score:<8}{level}")
 
 print("\n================ SUMMARY ================")
-print("High Risk:  ", high_count)
-print("Medium Risk:", medium_count)
-print("Low Risk:   ", low_count)
-print("Average Score:", round(average, 2))
+print(f"High Risk:   {high_count}")
+print(f"Medium Risk: {medium_count}")
+print(f"Low Risk:    {low_count}")
+print(f"Average Score: {average:.2f}")
 print()
-print("Best Customer: ", best_name, "(" + str(best_score) + ")")
-print("Worst Customer:", worst_name, "(" + str(worst_score) + ")")
+print(f"Best Customer:  {best_name} ({best_score})")
+print(f"Worst Customer: {worst_name} ({worst_score})")
 
 # Step 6: Interactive menu (runs until the user chooses 0)
 while True:
@@ -77,19 +78,20 @@ while True:
 
     if choice == "1":
         print("\n========== CUSTOMER RISK REPORT ==========")
-        print("Name      Score   Risk")
+        print(f"{'Name':<10}{'Score':<8}{'Risk'}")
         print("-" * 40)
+
         for name, score, level in zip(customers, scores, risk_levels):
-            print(name, "   ", score, "   ", level)
+            print(f"{name:<10}{score:<8}{level}")
 
         print("\n================ SUMMARY ================")
-        print("High Risk:  ", high_count)
-        print("Medium Risk:", medium_count)
-        print("Low Risk:   ", low_count)
-        print("Average Score:", round(average, 2))
+        print(f"High Risk:   {high_count}")
+        print(f"Medium Risk: {medium_count}")
+        print(f"Low Risk:    {low_count}")
+        print(f"Average Score: {average:.2f}")
         print()
-        print("Best Customer: ", best_name, "(" + str(best_score) + ")")
-        print("Worst Customer:", worst_name, "(" + str(worst_score) + ")")
+        print(f"Best Customer:  {best_name} ({best_score})")
+        print(f"Worst Customer: {worst_name} ({worst_score})")
 
     elif choice == "2":
         search_name = input("Enter customer name: ")
@@ -97,9 +99,9 @@ while True:
 
         for name, score, level in zip(customers, scores, risk_levels):
             if name.lower() == search_name.lower():
-                print("Name:", name)
-                print("Score:", score)
-                print("Risk:", level)
+                print(f"Name: {name}")
+                print(f"Score: {score}")
+                print(f"Risk: {level}")
                 found = True
 
         if not found:
