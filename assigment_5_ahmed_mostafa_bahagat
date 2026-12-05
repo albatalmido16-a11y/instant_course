@@ -1,0 +1,41 @@
+# ---------- Task 1: Sum of Digits (Recursion) ----------
+def sum_digits(n):
+    # Base case: no digits left
+    if n == 0:
+        return 0
+    # Last digit (n % 10) + sum of the remaining digits (n // 10)
+    return n % 10 + sum_digits(n // 10)
+
+
+# ---------- Task 2: Recursive Binary Search ----------
+def binary_search(arr, target, low=0, high=None):
+    # First call: search the whole list
+    if high is None:
+        high = len(arr) - 1
+
+    # Base case: no elements left to search
+    if low > high:
+        return -1
+
+    mid = (low + high) // 2
+
+    if arr[mid] == target:
+        return mid
+    elif target < arr[mid]:
+        return binary_search(arr, target, low, mid - 1)   # left half
+    else:
+        return binary_search(arr, target, mid + 1, high)  # right half
+
+
+# ---------- Tests ----------
+if __name__ == "__main__":
+    print("===== Task 1 =====")
+    for num in (1234, 507, 9876, 5, 0):
+        print(f"sum_digits({num}) -> {sum_digits(num)}")
+
+    print("\n===== Task 2 =====")
+    arr = [2, 5, 8, 12, 16, 23, 38]
+    for t in (16, 2, 38, 10):
+        print(f"binary_search(arr, {t}) -> {binary_search(arr, t)}")
+    print(f"binary_search([], 5) -> {binary_search([], 5)}")
+    print(f"binary_search([7], 7) -> {binary_search([7], 7)}")
