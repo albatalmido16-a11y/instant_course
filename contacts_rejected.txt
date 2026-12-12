@@ -1,0 +1,3 @@
+Omar Sayed;010123456;omar.sayed@gmail.com;Invalid phone number length
+Youssef Adel;0131234567x;youssef@gmail.com;Phone number contains non-digit characters | Invalid phone number prefix
+Fatma Ali;01234567890;fatma.ali@gmail.net;Invalid email extension

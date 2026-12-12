@@ -1,0 +1,10 @@
+  ahmed   mohamed  ali ;+20 100 123 4567; ahmed.ali@gmail.com
+SARA hassan;01112345678;sara.hassan@yahoo.com
+محمد   إبراهيم ; 01223456789 ;mohamed.ibrahim@mail.eg
+mona   KHALED;+201512345678;mona.k@outlook.com
+omar sayed;010123456;omar.sayed@gmail.com
+  Nour eldin ;01098765432;nour.eldin@gmail.com
+youssef adel;0131234567x;youssef@gmail.com
+fatma   Ali;01234567890;fatma.ali@gmail.net
+khaled  hany;+20 111 222 3333;khaled.hany@gmail.com
+laila   samir;01512349876;laila.samir@gmail.com
